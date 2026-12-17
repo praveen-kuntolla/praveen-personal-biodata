@@ -1,7 +1,10 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { getServerAdminSession } from "@/lib/server/auth";
-import { discardAdminDraft } from "@/lib/server/storage";
+import {
+  discardAdminDraft,
+  StorageUnavailableError,
+} from "@/lib/server/storage";
 
 const PRIVATE_HEADERS = {
   "Cache-Control": "no-store, no-cache, must-revalidate",
@@ -23,11 +26,12 @@ export async function POST() {
     revalidatePath("/admin");
     return NextResponse.json(state, { headers: PRIVATE_HEADERS });
   } catch (err) {
+    const status = err instanceof StorageUnavailableError ? err.statusCode : 500;
     const message =
       err instanceof Error ? err.message : "Failed to discard draft changes.";
     return NextResponse.json(
       { error: message },
-      { status: 500, headers: PRIVATE_HEADERS },
+      { status, headers: PRIVATE_HEADERS },
     );
   }
 }

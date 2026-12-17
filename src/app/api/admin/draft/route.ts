@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { PersonalBiodataConfig } from "@/data/personal-data";
 import { getServerAdminSession } from "@/lib/server/auth";
-import { getAdminCmsState, saveAdminDraft } from "@/lib/server/storage";
+import {
+  getAdminCmsState,
+  saveAdminDraft,
+  StorageUnavailableError,
+} from "@/lib/server/storage";
 
 const PRIVATE_HEADERS = {
   "Cache-Control": "no-store, no-cache, must-revalidate",
@@ -21,11 +25,12 @@ export async function GET() {
     const state = await getAdminCmsState();
     return NextResponse.json(state, { headers: PRIVATE_HEADERS });
   } catch (err) {
+    const status = err instanceof StorageUnavailableError ? err.statusCode : 500;
     const message =
       err instanceof Error ? err.message : "Failed to load draft state.";
     return NextResponse.json(
       { error: message },
-      { status: 500, headers: PRIVATE_HEADERS },
+      { status, headers: PRIVATE_HEADERS },
     );
   }
 }
@@ -53,11 +58,12 @@ export async function PUT(request: Request) {
     const updated = await saveAdminDraft(body.data);
     return NextResponse.json(updated, { headers: PRIVATE_HEADERS });
   } catch (err) {
+    const status = err instanceof StorageUnavailableError ? err.statusCode : 500;
     const message =
       err instanceof Error ? err.message : "Failed to save draft.";
     return NextResponse.json(
       { error: message },
-      { status: 500, headers: PRIVATE_HEADERS },
+      { status, headers: PRIVATE_HEADERS },
     );
   }
 }

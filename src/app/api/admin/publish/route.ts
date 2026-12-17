@@ -2,7 +2,11 @@ import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { PersonalBiodataConfig } from "@/data/personal-data";
 import { getServerAdminSession } from "@/lib/server/auth";
-import { publishAdminDraft, saveAdminDraft } from "@/lib/server/storage";
+import {
+  publishAdminDraft,
+  saveAdminDraft,
+  StorageUnavailableError,
+} from "@/lib/server/storage";
 
 const PRIVATE_HEADERS = {
   "Cache-Control": "no-store, no-cache, must-revalidate",
@@ -42,11 +46,12 @@ export async function POST(request: Request) {
 
     return NextResponse.json(publishedState, { headers: PRIVATE_HEADERS });
   } catch (err) {
+    const status = err instanceof StorageUnavailableError ? err.statusCode : 500;
     const message =
       err instanceof Error ? err.message : "Failed to publish changes.";
     return NextResponse.json(
       { error: message },
-      { status: 500, headers: PRIVATE_HEADERS },
+      { status, headers: PRIVATE_HEADERS },
     );
   }
 }
