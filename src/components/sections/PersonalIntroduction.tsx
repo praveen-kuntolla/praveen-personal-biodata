@@ -7,12 +7,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 
 export function PersonalIntroduction() {
-  const { data } = useBiodata();
+  const { data, viewMode } = useBiodata();
   const { introduction } = data;
-
-  const populatedStories = introduction.storyPrompts.filter((item) =>
-    Boolean(item.content && item.content.trim()),
-  );
 
   return (
     <section
@@ -51,10 +47,12 @@ export function PersonalIntroduction() {
               </div>
             </RevealBlock>
 
-            {/* Populated personal reflections */}
-            {populatedStories.length > 0 ? (
-              <div className="mt-5 grid gap-4 sm:mt-6">
-                {populatedStories.map((item, idx) => (
+            {/* Personal reflections (Personality & Values, Everyday Life, Looking Ahead) */}
+            <div className="mt-5 grid gap-4 sm:mt-6">
+              {introduction.storyPrompts.map((item, idx) => {
+                const hasContent = Boolean(item.content && item.content.trim());
+
+                return (
                   <RevealBlock key={item.id} delay={0.14 + idx * 0.06}>
                     <article className="apple-card group rounded-[1.5rem] p-5 sm:p-6 lg:p-7">
                       <h3 className="font-display text-lg font-semibold tracking-[-0.015em]">
@@ -62,14 +60,24 @@ export function PersonalIntroduction() {
                           {item.title}
                         </span>
                       </h3>
-                      <p className="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-[#111111]/85 sm:text-base">
-                        {item.content}
-                      </p>
+                      {hasContent ? (
+                        <p className="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-[#111111]/85 sm:text-base">
+                          {item.content}
+                        </p>
+                      ) : viewMode === "preview" ? (
+                        <p className="mt-3 rounded-xl border border-dashed border-black/[0.09] bg-[#F8F9FB]/80 px-4 py-3 text-sm leading-relaxed text-[#6E6E73]">
+                          {item.prompt}
+                        </p>
+                      ) : (
+                        <p className="mt-3 text-sm font-medium text-[#6E6E73]">
+                          Shared personally
+                        </p>
+                      )}
                     </article>
                   </RevealBlock>
-                ))}
-              </div>
-            ) : null}
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
