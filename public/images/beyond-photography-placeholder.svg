@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="900" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F5FD"/>
+      <stop offset="100%" stop-color="#F9F4FA"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 280) rotate(60) scale(420)">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#bg)"/>
+  <rect width="900" height="1100" fill="url(#glow)"/>
+  <rect x="44" y="44" width="812" height="1012" rx="32" stroke="#111111" stroke-opacity="0.07" stroke-dasharray="6 8"/>
+  <rect x="380" y="318" width="140" height="102" rx="22" stroke="#111111" stroke-opacity="0.22" stroke-width="2"/>
+  <circle cx="450" cy="369" r="28" stroke="#111111" stroke-opacity="0.24" stroke-width="2"/>
+  <text x="450" y="472" text-anchor="middle" fill="#111111" font-family="Inter, -apple-system, sans-serif" font-size="25" font-weight="500" letter-spacing="-0.02em">Photography</text>
+  <text x="450" y="508" text-anchor="middle" fill="#6E6E73" font-family="Inter, -apple-system, sans-serif" font-size="16">Personal photo slot · /public/images/beyond-photography.jpg</text>
+</svg>

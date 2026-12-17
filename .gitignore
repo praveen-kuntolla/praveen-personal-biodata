@@ -31,7 +31,18 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
+.env
+.env.local
+.env*.local
 .env*
+
+# credentials & sensitive keys
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*service-account*.json
+*.secrets*
 
 # vercel
 .vercel
