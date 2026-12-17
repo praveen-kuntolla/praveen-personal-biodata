@@ -17,22 +17,17 @@ import {
 import { useBiodata } from "@/context/BiodataContext";
 import { RevealBlock } from "@/components/ui/RevealBlock";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FieldStatusBadge } from "@/components/ui/FieldStatusBadge";
 
 interface DetailCardConfig {
   key: string;
   label: string;
   value: string | null;
-  placeholder: string;
-  verified: boolean;
   icon: LucideIcon;
-  editable?: boolean;
   spanWide?: boolean;
 }
 
 export function PersonalDetails() {
-  const { data, computedAge, formattedDob, isDraftMode, openEditor } =
-    useBiodata();
+  const { data, computedAge, formattedDob } = useBiodata();
   const { personalDetails } = data;
 
   const allLanguages = [
@@ -46,80 +41,54 @@ export function PersonalDetails() {
       key: "fullName",
       label: personalDetails.fullName.label,
       value: personalDetails.fullName.value,
-      placeholder: personalDetails.fullName.placeholder,
-      verified: personalDetails.fullName.verified,
       icon: User,
-      editable: false,
     },
     {
       key: "height",
       label: personalDetails.height.label,
       value: personalDetails.height.value,
-      placeholder: personalDetails.height.placeholder,
-      verified: personalDetails.height.verified,
       icon: Ruler,
-      editable: true,
     },
     {
       key: "hometown",
       label: personalDetails.hometown.label,
       value: personalDetails.hometown.value,
-      placeholder: personalDetails.hometown.placeholder,
-      verified: personalDetails.hometown.verified,
       icon: Home,
-      editable: true,
     },
     {
       key: "currentLocation",
       label: personalDetails.currentLocation.label,
       value: personalDetails.currentLocation.value,
-      placeholder: personalDetails.currentLocation.placeholder,
-      verified: personalDetails.currentLocation.verified,
       icon: Compass,
-      editable: true,
     },
     {
       key: "nationality",
       label: personalDetails.nationality.label,
       value: personalDetails.nationality.value,
-      placeholder: personalDetails.nationality.placeholder,
-      verified: personalDetails.nationality.verified,
       icon: Globe2,
-      editable: true,
     },
     {
       key: "maritalStatus",
       label: personalDetails.maritalStatus.label,
       value: personalDetails.maritalStatus.value,
-      placeholder: personalDetails.maritalStatus.placeholder,
-      verified: personalDetails.maritalStatus.verified,
       icon: HeartHandshake,
-      editable: true,
     },
     {
       key: "languages",
       label: "Languages Known",
       value: languagesValue,
-      placeholder: personalDetails.languagesKnown.placeholder,
-      verified: true,
       icon: Languages,
-      editable: true,
     },
     {
       key: "education",
       label: personalDetails.educationSummary.label,
       value: personalDetails.educationSummary.value,
-      placeholder: personalDetails.educationSummary.placeholder,
-      verified: personalDetails.educationSummary.verified,
       icon: GraduationCap,
-      editable: false,
       spanWide: true,
     },
   ];
 
-  const dobVerified = Boolean(
-    personalDetails.dateOfBirth.verified && formattedDob,
-  );
+  const hasDob = Boolean(formattedDob);
 
   return (
     <section
@@ -132,7 +101,7 @@ export function PersonalDetails() {
           <SectionHeading
             eyebrow="Personal Details"
             title={personalDetails.heading}
-            subtitle={personalDetails.subtitle}
+            subtitle="A clear overview of my background, roots, and personal milestones."
           />
         </div>
 
@@ -155,20 +124,14 @@ export function PersonalDetails() {
                       Date of Birth
                     </p>
                     <p className="mt-0.5 text-xs text-[#6E6E73]">
-                      Editable milestone
+                      Birth date
                     </p>
                   </div>
                 </div>
-                <FieldStatusBadge
-                  verified={dobVerified}
-                  isDraftMode={isDraftMode}
-                  onEdit={() => openEditor("basics")}
-                  label={dobVerified ? "Verified" : "Add Date"}
-                />
               </div>
 
               <div className="relative mt-6 sm:mt-7">
-                {dobVerified && formattedDob ? (
+                {hasDob && formattedDob ? (
                   <p className="font-display text-[clamp(1.35rem,2.5vw,1.875rem)] font-semibold tracking-[-0.025em]">
                     <span className="gradient-hover-on-group inline-block">
                       {formattedDob}
@@ -176,13 +139,13 @@ export function PersonalDetails() {
                   </p>
                 ) : (
                   <p className="font-display text-[clamp(1.15rem,2vw,1.5rem)] font-medium tracking-[-0.015em] text-[#6E6E73]">
-                    {personalDetails.dateOfBirth.placeholder}
+                    Shared personally
                   </p>
                 )}
                 <p className="mt-2 text-sm text-[#6E6E73]">
-                  {dobVerified
-                    ? "Verified in personal configuration."
-                    : "Enter a verified date of birth to display it here and calculate current age automatically."}
+                  {hasDob
+                    ? `Hometown: ${personalDetails.hometown.value ?? "Nizamabad, India"}.`
+                    : "Details shared directly with family."}
                 </p>
               </div>
             </div>
@@ -209,9 +172,6 @@ export function PersonalDetails() {
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-black/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-[#6E6E73]">
-                  Auto-Updated
-                </span>
               </div>
 
               <div className="relative mt-6 sm:mt-7">
@@ -223,15 +183,17 @@ export function PersonalDetails() {
                       </span>
                     </span>
                   </div>
+                ) : hasDob ? (
+                  <span className="font-display text-[clamp(1.75rem,3vw,2.25rem)] font-semibold tracking-[-0.03em] text-[#111111]/40">
+                    — Years
+                  </span>
                 ) : (
                   <p className="font-display text-[clamp(1.15rem,2vw,1.5rem)] font-medium tracking-[-0.015em] text-[#6E6E73]">
-                    Awaiting Date of Birth
+                    Shared personally
                   </p>
                 )}
                 <p className="mt-2 text-sm text-[#6E6E73]">
-                  {computedAge !== null
-                    ? "Automatically computed against today's date."
-                    : "Age is never guessed — it updates automatically as soon as a verified date of birth is supplied."}
+                  Calculated automatically against the current date.
                 </p>
               </div>
             </div>
@@ -260,14 +222,6 @@ export function PersonalDetails() {
                         {card.label}
                       </span>
                     </div>
-
-                    <FieldStatusBadge
-                      verified={card.verified}
-                      isDraftMode={isDraftMode}
-                      onEdit={
-                        card.editable ? () => openEditor("basics") : undefined
-                      }
-                    />
                   </div>
 
                   <div className="mt-5">
@@ -279,17 +233,9 @@ export function PersonalDetails() {
                       </p>
                     ) : (
                       <p className="text-sm font-medium text-[#6E6E73]">
-                        {card.placeholder}
+                        Shared personally
                       </p>
                     )}
-
-                    {card.key === "languages" &&
-                    personalDetails.languagesKnown.additionalLanguages.length ===
-                      0 ? (
-                      <p className="mt-1.5 text-xs text-[#6E6E73]">
-                        English verified · Additional spoken languages editable
-                      </p>
-                    ) : null}
                   </div>
                 </div>
               </RevealBlock>

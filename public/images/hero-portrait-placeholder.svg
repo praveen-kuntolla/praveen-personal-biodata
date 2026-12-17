@@ -22,12 +22,10 @@
   <rect width="800" height="1000" fill="url(#orbBlue)"/>
   <rect width="800" height="1000" fill="url(#orbViolet)"/>
   <rect width="800" height="1000" fill="url(#orbPink)"/>
-  <rect x="44" y="44" width="712" height="912" rx="32" stroke="#111111" stroke-opacity="0.07" stroke-dasharray="6 8"/>
-  <circle cx="400" cy="390" r="88" stroke="#111111" stroke-opacity="0.12" stroke-width="1.5"/>
-  <circle cx="400" cy="364" r="28" stroke="#111111" stroke-opacity="0.22" stroke-width="1.75"/>
-  <path d="M342 444C353 414 374 400 400 400C426 400 447 414 458 444" stroke="#111111" stroke-opacity="0.22" stroke-width="1.75" stroke-linecap="round"/>
-  <text x="400" y="534" text-anchor="middle" fill="#111111" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="500" letter-spacing="-0.02em">Hero Portrait Placeholder</text>
-  <text x="400" y="572" text-anchor="middle" fill="#6E6E73" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="400">Replace with a warm, natural portrait photograph</text>
-  <rect x="232" y="608" width="336" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.82" stroke="#111111" stroke-opacity="0.08"/>
-  <text x="400" y="633" text-anchor="middle" fill="#111111" fill-opacity="0.72" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13">/public/images/hero-portrait.jpg</text>
+  <rect x="44" y="44" width="712" height="912" rx="32" stroke="#111111" stroke-opacity="0.06"/>
+  <circle cx="400" cy="430" r="92" stroke="#111111" stroke-opacity="0.12" stroke-width="1.5"/>
+  <circle cx="400" cy="402" r="28" stroke="#111111" stroke-opacity="0.22" stroke-width="1.75"/>
+  <path d="M342 482C353 452 374 438 400 438C426 438 447 452 458 482" stroke="#111111" stroke-opacity="0.22" stroke-width="1.75" stroke-linecap="round"/>
+  <text x="400" y="576" text-anchor="middle" fill="#111111" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="500" letter-spacing="-0.02em">Praveen Kumar Kuntolla</text>
+  <text x="400" y="614" text-anchor="middle" fill="#6E6E73" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="400">Personal Portrait</text>
 </svg>

@@ -12,7 +12,7 @@ import { MediaFrame } from "@/components/ui/MediaFrame";
 gsap.registerPlugin(ScrollTrigger);
 
 export function HeroSection() {
-  const { data, isDraftMode, openEditor } = useBiodata();
+  const { data } = useBiodata();
   const { hero } = data;
   const prefersReducedMotion = useReducedMotion();
 
@@ -134,7 +134,7 @@ export function HeroSection() {
             {hero.subtitle}
           </motion.p>
 
-          {/* Calm anchor action & scroll indicator */}
+          {/* Calm anchor action */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -152,18 +152,6 @@ export function HeroSection() {
                 <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </a>
-
-            {isDraftMode ? (
-              <button
-                type="button"
-                onClick={() => openEditor("basics")}
-                className="text-left text-xs font-medium text-[#6E6E73] transition hover:text-[#0071E3] sm:text-sm"
-              >
-                <span className="gradient-hover-muted">
-                  Personalize details in Private Preview →
-                </span>
-              </button>
-            ) : null}
           </motion.div>
         </div>
 
@@ -187,14 +175,10 @@ export function HeroSection() {
             <MediaFrame
               src={hero.portraitSrc}
               alt={hero.portraitAlt}
-              isPlaceholder={hero.portraitIsPlaceholder}
-              suggestedFile={hero.suggestedPortraitFile}
               preload
               aspectClassName="aspect-[4/5]"
               objectPositionClassName="object-[50%_20%]"
               sizes="(max-width: 767px) 88vw, (max-width: 1024px) 38vw, 42vw"
-              showEditButton={isDraftMode}
-              onReplaceClick={() => openEditor("photos")}
             />
           </div>
         </motion.div>

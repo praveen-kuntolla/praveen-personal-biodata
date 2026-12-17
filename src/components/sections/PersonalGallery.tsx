@@ -6,7 +6,6 @@ import {
   Activity,
   Camera,
   Compass,
-  PencilLine,
   Sparkles,
   Star,
   type LucideIcon,
@@ -67,12 +66,15 @@ const HEART_EMOJI_PATTERN =
   /[\u2764\u2665\u2763\u{1F493}-\u{1F49F}\u{1F90D}\u{1F90E}\u{1FA75}-\u{1FA77}]\uFE0F?/gu;
 
 function cleanFavoriteMomentsTitle(title: string): string {
-  const cleaned = title.replace(HEART_EMOJI_PATTERN, "").replace(/\s{2,}/g, " ").trim();
+  const cleaned = title
+    .replace(HEART_EMOJI_PATTERN, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
   return cleaned.length > 0 ? cleaned : "Favorite Moments";
 }
 
 export function PersonalGallery() {
-  const { data, isDraftMode, openEditor } = useBiodata();
+  const { data } = useBiodata();
   const { beyondWork } = data;
   const [selectedCategory, setSelectedCategory] = useState<
     "All" | BeyondCategory
@@ -95,25 +97,12 @@ export function PersonalGallery() {
       className="scroll-mt-24 px-[var(--section-px)] py-[var(--section-py)]"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div id="beyond-heading">
-            <SectionHeading
-              eyebrow="Life & Interests"
-              title={beyondWork.heading}
-              subtitle={beyondWork.subtitle}
-            />
-          </div>
-
-          {isDraftMode ? (
-            <button
-              type="button"
-              onClick={() => openEditor("beyond")}
-              className="inline-flex items-center gap-2 self-start rounded-full border border-black/[0.08] bg-white px-4 py-2 text-xs font-medium text-[#111111] shadow-sm transition hover:border-[#0071E3]/30 hover:text-[#0071E3]"
-            >
-              <PencilLine className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Customize Categories</span>
-            </button>
-          ) : null}
+        <div id="beyond-heading">
+          <SectionHeading
+            eyebrow="Life & Interests"
+            title={beyondWork.heading}
+            subtitle="Life outside of work — personal interests, stories, and favorite moments."
+          />
         </div>
 
         {/* Category Filter Pills */}
@@ -202,23 +191,6 @@ export function PersonalGallery() {
                         {item.category}
                       </span>
                     </div>
-
-                    <div className="flex shrink-0 items-center gap-2">
-                      {isDraftMode ? (
-                        <button
-                          type="button"
-                          onClick={() => openEditor("beyond")}
-                          className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-black/[0.06] bg-[#F8F9FB] px-2.5 py-1 text-[11px] font-medium text-[#6E6E73] transition hover:border-[#0071E3]/30 hover:text-[#0071E3] sm:px-3"
-                        >
-                          <PencilLine className="h-3 w-3" aria-hidden="true" />
-                          <span>{hasCaption ? "Edit" : "Add Note"}</span>
-                        </button>
-                      ) : !hasCaption ? (
-                        <span className="whitespace-nowrap rounded-full bg-black/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-[#6E6E73]">
-                          Editable Category
-                        </span>
-                      ) : null}
-                    </div>
                   </div>
 
                   {/* Card Title (+ Interactive Heart beside Favorite Moments title) */}
@@ -243,19 +215,11 @@ export function PersonalGallery() {
                       </p>
                     ) : (
                       <p
-                        className={`rounded-2xl border border-dashed border-black/[0.08] bg-[#F8F9FB]/85 px-4 py-3.5 text-sm leading-relaxed text-[#6E6E73] ${
+                        className={`text-sm leading-relaxed text-[#6E6E73] ${
                           item.layoutSize === "wide" ? "max-w-2xl" : ""
                         }`}
                       >
-                        Add a personal note or reflection for{" "}
-                        <span className="font-medium text-[#111111]">
-                          {displayTitle}
-                        </span>{" "}
-                        in Private Preview or{" "}
-                        <code className="break-words font-mono text-xs">
-                          src/data/personal-data.ts
-                        </code>
-                        .
+                        Shared personally.
                       </p>
                     )}
                   </div>

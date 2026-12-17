@@ -1,15 +1,18 @@
 "use client";
 
 import React from "react";
-import { PencilLine } from "lucide-react";
 import { useBiodata } from "@/context/BiodataContext";
 import { RevealBlock } from "@/components/ui/RevealBlock";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 
 export function PersonalIntroduction() {
-  const { data, isDraftMode, openEditor } = useBiodata();
+  const { data } = useBiodata();
   const { introduction } = data;
+
+  const populatedStories = introduction.storyPrompts.filter((item) =>
+    Boolean(item.content && item.content.trim()),
+  );
 
   return (
     <section
@@ -24,13 +27,9 @@ export function PersonalIntroduction() {
             <MediaFrame
               src={introduction.portraitSrc}
               alt={introduction.portraitAlt}
-              isPlaceholder={introduction.portraitIsPlaceholder}
-              suggestedFile={introduction.suggestedPortraitFile}
               aspectClassName="aspect-[4/5]"
               objectPositionClassName="object-[50%_20%]"
               sizes="(max-width: 767px) 88vw, (max-width: 1024px) 38vw, 40vw"
-              showEditButton={isDraftMode}
-              onReplaceClick={() => openEditor("photos")}
             />
           </RevealBlock>
 
@@ -52,53 +51,25 @@ export function PersonalIntroduction() {
               </div>
             </RevealBlock>
 
-            {/* Editable personal story placeholders (no invented traits) */}
-            <div className="mt-5 grid gap-4 sm:mt-6">
-              {introduction.storyPrompts.map((item, idx) => {
-                const hasContent = Boolean(item.content && item.confirmed);
-
-                return (
+            {/* Populated personal reflections */}
+            {populatedStories.length > 0 ? (
+              <div className="mt-5 grid gap-4 sm:mt-6">
+                {populatedStories.map((item, idx) => (
                   <RevealBlock key={item.id} delay={0.14 + idx * 0.06}>
                     <article className="apple-card group rounded-[1.5rem] p-5 sm:p-6 lg:p-7">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="font-display text-lg font-semibold tracking-[-0.015em]">
-                          <span className="gradient-hover-on-group inline-block">
-                            {item.title}
-                          </span>
-                        </h3>
-
-                        {isDraftMode ? (
-                          <button
-                            type="button"
-                            onClick={() => openEditor("story")}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-[#F8F9FB] px-3 py-1 text-xs font-medium text-[#6E6E73] transition hover:border-[#0071E3]/30 hover:text-[#0071E3]"
-                          >
-                            <PencilLine className="h-3 w-3" aria-hidden="true" />
-                            <span>
-                              {hasContent ? "Edit Note" : "Add Personal Note"}
-                            </span>
-                          </button>
-                        ) : !hasContent ? (
-                          <span className="rounded-full bg-black/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-[#6E6E73]">
-                            Editable Note
-                          </span>
-                        ) : null}
-                      </div>
-
-                      {hasContent ? (
-                        <p className="mt-3 text-[15px] leading-relaxed text-[#111111]/85 sm:text-base">
-                          {item.content}
-                        </p>
-                      ) : (
-                        <p className="mt-3 rounded-xl border border-dashed border-black/[0.09] bg-[#F8F9FB]/80 px-4 py-3 text-sm leading-relaxed text-[#6E6E73]">
-                          {item.prompt}
-                        </p>
-                      )}
+                      <h3 className="font-display text-lg font-semibold tracking-[-0.015em]">
+                        <span className="gradient-hover-on-group inline-block">
+                          {item.title}
+                        </span>
+                      </h3>
+                      <p className="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-[#111111]/85 sm:text-base">
+                        {item.content}
+                      </p>
                     </article>
                   </RevealBlock>
-                );
-              })}
-            </div>
+                ))}
+              </div>
+            ) : null}
           </div>
         </div>
       </div>

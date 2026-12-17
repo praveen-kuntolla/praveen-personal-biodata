@@ -217,7 +217,7 @@ export const initialPersonalBiodata: PersonalBiodataConfig = {
     heading: "Hello, I'm Praveen.",
     subtitle: "A little about me, my life, and my journey.",
     fullName: "Praveen Kumar Kuntolla",
-    originLine: "From Hyderabad, India · Currently in Sri Lanka",
+    originLine: "From Nizamabad, India · Currently in Sri Lanka",
     portraitSrc: "/images/hero-portrait-placeholder.svg",
     portraitAlt:
       "Editorial portrait placeholder for Praveen Kumar Kuntolla — ready for personal photograph",
@@ -228,7 +228,7 @@ export const initialPersonalBiodata: PersonalBiodataConfig = {
     eyebrow: "Introduction",
     heading: "Get to Know Me",
     verifiedOpening:
-      "My name is Praveen Kumar Kuntolla. Originally from Hyderabad, India, I graduated in 2021 and am currently living and working in Sri Lanka as a Graphic Designer & Digital Marketing Executive. I put together this quiet, personal space so you and your family can get a genuine sense of who I am, where I come from, and the life I am building.",
+      "My name is Praveen Kumar Kuntolla. Originally from Nizamabad, India, I graduated in 2021 and am currently living and working in Sri Lanka as a Graphic Designer & Digital Marketing Executive. I put together this quiet, personal space so you and your family can get a genuine sense of who I am, where I come from, and the life I am building.",
     portraitSrc: "/images/intro-portrait-placeholder.svg",
     portraitAlt:
       "Candid portrait placeholder for Praveen Kumar Kuntolla — ready for personal photograph",
@@ -286,7 +286,7 @@ export const initialPersonalBiodata: PersonalBiodataConfig = {
     },
     hometown: {
       label: "Hometown",
-      value: "Hyderabad, India",
+      value: "Nizamabad, India",
       verified: true,
       placeholder: "Enter hometown",
     },
@@ -360,7 +360,7 @@ export const initialPersonalBiodata: PersonalBiodataConfig = {
       label: "Family Location",
       value: null,
       verified: false,
-      placeholder: "To be added (e.g., Hyderabad, India)",
+      placeholder: "To be added (e.g., Nizamabad, India)",
     },
     siblings: {
       label: "Siblings",

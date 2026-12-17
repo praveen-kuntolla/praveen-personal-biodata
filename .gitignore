@@ -35,6 +35,7 @@ yarn-error.log*
 .env.local
 .env*.local
 .env*
+!.env.example
 
 # credentials & sensitive keys
 *.key
@@ -43,6 +44,9 @@ yarn-error.log*
 *credentials*.json
 *service-account*.json
 *.secrets*
+
+# local server fallback store (development only)
+/.data/
 
 # vercel
 .vercel

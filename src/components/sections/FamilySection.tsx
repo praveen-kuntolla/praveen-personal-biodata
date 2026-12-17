@@ -5,10 +5,9 @@ import { Heart, Home, Users } from "lucide-react";
 import { useBiodata } from "@/context/BiodataContext";
 import { RevealBlock } from "@/components/ui/RevealBlock";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FieldStatusBadge } from "@/components/ui/FieldStatusBadge";
 
 export function FamilySection() {
-  const { data, isDraftMode, openEditor } = useBiodata();
+  const { data } = useBiodata();
   const { family } = data;
 
   const primaryMembers = [
@@ -34,8 +33,8 @@ export function FamilySection() {
     },
   ];
 
-  const bgVerified = Boolean(
-    family.familyBackground.verified && family.familyBackground.value,
+  const hasBackground = Boolean(
+    family.familyBackground.value && family.familyBackground.value.trim(),
   );
 
   return (
@@ -49,13 +48,13 @@ export function FamilySection() {
           <SectionHeading
             eyebrow="Roots & Family"
             title={family.heading}
-            subtitle={family.subtitle}
+            subtitle="The people and roots that shaped who I am."
           />
         </div>
 
         <div className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2">
           {primaryMembers.map(({ key, field, icon: Icon }, index) => {
-            const hasValue = Boolean(field.verified && field.value);
+            const hasValue = Boolean(field.value && field.value.trim());
 
             return (
               <RevealBlock key={key} delay={0.05 + index * 0.05}>
@@ -69,12 +68,6 @@ export function FamilySection() {
                         {field.label}
                       </span>
                     </div>
-
-                    <FieldStatusBadge
-                      verified={hasValue}
-                      isDraftMode={isDraftMode}
-                      onEdit={() => openEditor("family")}
-                    />
                   </div>
 
                   <div className="mt-5 sm:mt-6">
@@ -86,7 +79,7 @@ export function FamilySection() {
                       </p>
                     ) : (
                       <p className="text-sm font-medium text-[#6E6E73]">
-                        {field.placeholder}
+                        Shared personally
                       </p>
                     )}
                   </div>
@@ -108,23 +101,16 @@ export function FamilySection() {
                   {family.familyBackground.label}
                 </h3>
               </div>
-
-              <FieldStatusBadge
-                verified={bgVerified}
-                isDraftMode={isDraftMode}
-                onEdit={() => openEditor("family")}
-                label={bgVerified ? "Verified" : "Add Family Note"}
-              />
             </div>
 
             <div className="mt-5">
-              {bgVerified ? (
-                <p className="max-w-3xl text-[15px] leading-[1.85] text-[#111111]/90 sm:text-base lg:text-lg">
+              {hasBackground ? (
+                <p className="max-w-3xl whitespace-pre-line text-[15px] leading-[1.85] text-[#111111]/90 sm:text-base lg:text-lg">
                   {family.familyBackground.value}
                 </p>
               ) : (
-                <p className="max-w-3xl rounded-2xl border border-dashed border-black/[0.08] bg-[#F8F9FB]/80 px-4 py-3.5 text-sm leading-relaxed text-[#6E6E73] sm:px-5 sm:py-4 sm:text-base">
-                  {family.familyBackground.placeholder}
+                <p className="max-w-3xl text-sm leading-relaxed text-[#6E6E73] sm:text-base">
+                  Family background shared personally.
                 </p>
               )}
             </div>
